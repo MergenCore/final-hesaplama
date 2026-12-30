@@ -1,11 +1,11 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Final hesaplayıcı</title>
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Final deneme hedefi hesaplayıcı</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#e7efea;color:#103d36;font:16px system-ui;padding:16px}main{width:min(100%,470px);background:white;border-radius:24px;padding:7%;padding:clamp(18px,5vw,34px);box-shadow:0 16px 48px #14392e14}small{font-weight:700;letter-spacing:2px;color:#197362}h1{letter-spacing:-1px;font-size:29px;margin:10px 0}p{line-height:1.5;margin:8px 0 22px}div{display:flex;gap:15px}label{flex:1;font-weight:600;font-size:14px}input{width:100%;border:1px solid #bdd1c9;border-radius:10px;color:inherit;padding:12px;font:600 21px system-ui;margin:7px 0 20px}section{background:#103d36;color:#fff;border-radius:16px;padding:22px}strong{display:block;color:#c1f496;font-size:34px}section p{margin-bottom:0}footer{margin-top:18px;color:#4c635f;font-size:13px}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#e7efea;color:#103d36;font:16px system-ui;padding:16px}main{width:min(100%,470px);background:white;border-radius:24px;padding:7%;padding:clamp(18px,5vw,34px);box-shadow:0 16px 48px #14392e14}small{font-weight:700;letter-spacing:2px;color:#197362}h1{letter-spacing:-1px;font-size:29px;margin:10px 0}p{line-height:1.5;margin:8px 0 22px}div{display:flex;gap:15px}label{flex:1;font-weight:600;font-size:14px}input{width:100%;border:1px solid #bdd1c9;border-radius:10px;color:inherit;padding:12px;font:600 21px system-ui;margin:7px 0 20px}section{background:#103d36;color:#fff;border-radius:16px;padding:22px}strong{display:block;color:#c1f496;font-size:34px}section p{margin-bottom:0}section .warning{border-top:1px solid #ffffff40;padding-top:12px;margin-top:16px;font-size:14px;line-height:1.5}section a{color:#c1f496}footer{margin-top:18px;color:#4c635f;font-size:13px}
 </style>
-<main><small>SINAV PLANI</small><h1>Kaç doğru gerekiyor?</h1><p>Vize %30 · Final %70 · 20 soru</p>
+<main><small>SINAV PLANI</small><h1>Denemede kaç doğru hedeflemeliyim?</h1><p>Vize %30 · Final %70 · 20 soru<br>Göreceli puan dönüşümü olmadan örnek hesap.</p>
 <div><label>Vize notun<input id="v" type="number" min="0" max="100" step="any" value="60" required></label><label>Hedef ortalama<input id="h" type="number" min="0" max="100" step="any" value="70" required></label></div>
-<section aria-live="polite"><strong id="result"></strong><p id="detail"></p></section>
-<footer>Her doğru 5 puan. Yanlışlar puan düşürmez. Ayrı bir final barajı hesaba katılmadı.</footer></main>
+<section aria-live="polite"><span>Deneme hedefi</span><strong id="result"></strong><p id="detail"></p><p class="warning"><b>Kesin geçme hesabı değildir.</b> Ahmet Yesevi TÜRTEP'te finalin ham puanı, sınıf ortalaması ve puan dağılımına göre göreceli puana dönüştürülür; %70 ağırlık bu puana uygulanır. <a href="https://www.turtep.edu.tr/docs/tuzukyonetmelik/sinav_yonergesi_lisansustu.pdf#page=5">Madde 18</a></p></section>
+<footer>Hesap varsayımları: Her doğru 5 puan, yanlışlar puan düşürmez. Ayrı bir final barajı veya sınıf puanı dönüşümü hesaba katılmadı.</footer></main>
 <script>
 const [v,h]=document.querySelectorAll('input'),result=document.querySelector('#result'),detail=document.querySelector('#detail');
 function update(){
@@ -13,8 +13,8 @@ detail.textContent='';
 if(!v.validity.valid||!h.validity.valid){result.textContent='0–100 arası not gir.';return}
 let n=0;const score=i=>v.valueAsNumber*.3+3.5*i;
 while(n<=20 && score(n)+1e-10<h.valueAsNumber)n++;
-result.textContent=n>20?'Hedefe ulaşılamıyor':n+' / 20 doğru';
-detail.textContent=(n>20?'En yüksek ortalama ':('Final notu '+n*5+' · Ortalama '))+score(Math.min(n,20)).toLocaleString('tr-TR',{maximumFractionDigits:5});
+result.textContent=n>20?'Bu varsayımla hedefe ulaşılamıyor':n+' / 20 doğru';
+detail.textContent=(n>20?'Bu varsayımla en yüksek ortalama ':('Ham final puanı '+n*5+' · Tahmini ortalama '))+score(Math.min(n,20)).toLocaleString('tr-TR',{maximumFractionDigits:5});
 }
 document.addEventListener('input',update);update();
 </script></html>
